@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Puzzle | Mind Match</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">BRAIN TRAINING · MEMORY GAME</p>
+        <h1>Mind <span>Match</span></h1>
+        <p class="subtitle">Find every pair. Train your memory. Beat your best.</p>
+      </div>
+      <div class="best-score">
+        <span class="trophy">✦</span>
+        <div><small>BEST MOVES</small><strong id="bestScore">—</strong></div>
+      </div>
+    </header>
+
+    <section class="controls">
+      <label for="difficulty">Board size
+        <select id="difficulty">
+          <option value="easy">Easy · 4 × 4</option>
+          <option value="medium" selected>Medium · 4 × 6</option>
+          <option value="hard">Hard · 6 × 6</option>
+        </select>
+      </label>
+      <div class="toggles">
+        <label class="toggle"><input type="checkbox" id="hintMode" /> <span>Hint mode</span></label>
+        <label class="toggle"><input type="checkbox" id="quickStart" /> <span>Quick-start reveal</span></label>
+      </div>
+      <button id="newGame" class="primary">New game <span>↻</span></button>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span class="stat-icon">◈</span><div><small>MOVES</small><strong id="moves">0</strong></div></div>
+      <div class="stat"><span class="stat-icon">⏱</span><div><small>TIME</small><strong id="time">00:00</strong></div></div>
+      <div class="stat"><span class="stat-icon">✓</span><div><small>PAIRS FOUND</small><strong id="pairs">0 / 12</strong></div></div>
+      <div class="stat progress-stat"><div><small>PROGRESS</small><strong id="progressText">0%</strong></div><div class="progress"><span id="progressBar"></span></div></div>
+    </section>
+
+    <div class="message" id="message" aria-live="polite">Choose a card to begin. Remember where you see each symbol!</div>
+    <section id="board" class="board" aria-label="Memory card board"></section>
+
+    <footer>
+      <span>♧ Take your time — every flip is a clue.</span>
+      <span>Mind Match <b>•</b> Memory challenge</span>
+    </footer>
+  </main>
+
+  <div id="winModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="win-icon">✦</div>
+      <p class="eyebrow">BOARD CLEARED</p>
+      <h2>Fantastic memory!</h2>
+      <p>You found every pair.</p>
+      <div class="win-stats"><div><small>MOVES</small><strong id="finalMoves">0</strong></div><div><small>TIME</small><strong id="finalTime">00:00</strong></div></div>
+      <button id="playAgain" class="primary">Play again ↻</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
